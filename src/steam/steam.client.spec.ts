@@ -194,7 +194,7 @@ describe('SteamClient', () => {
           cursor: '*',
           filter: 'Recent',
           languages: ['all'],
-          num_per_page: 10,
+          num_per_page: 25,
         });
         expect(url.searchParams.get('key')).toBe('steam-key');
 

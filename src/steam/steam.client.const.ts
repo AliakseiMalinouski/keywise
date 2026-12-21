@@ -6,4 +6,4 @@ export const STEAM_APP_DETAILS =
 export const USER_AGENT = 'keywise/0.0.1';
 export const CACHE_TTL_MS = 5 * 60 * 1000;
 export const TITLE_BATCH_SIZE = 100;
-export const REVIEWS_PER_PAGE = 10;
+export const REVIEWS_PER_PAGE = 25;
