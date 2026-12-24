@@ -6,6 +6,7 @@ import {
   Query,
 } from '@nestjs/common';
 
+import { CONTENT_SECURITY_POLICY } from '../../csp.js';
 import { parseSearchRegion } from '../../marketplaces/regions.js';
 import { parseReviewLanguages } from '../../steam/index.js';
 import { SearchService } from './search.service.js';
@@ -16,6 +17,7 @@ export class SearchController {
 
   @Get()
   @Header('Cache-Control', 'private, max-age=300')
+  @Header('Content-Security-Policy', CONTENT_SECURITY_POLICY)
   search(
     @Query('q') query?: string,
     @Query('region') region?: string,
