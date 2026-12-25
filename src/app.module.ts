@@ -1,10 +1,13 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 
-import { ItadClient } from './marketplaces/clients/itad.client.js';
-import { GgDealsClient } from './marketplaces/clients/ggdeals.client.js';
+import {
+  CheapSharkClient,
+  GgDealsClient,
+  ItadClient,
+  NexardaClient,
+} from './marketplaces/clients/index.js';
 import { SearchController, SearchService } from './controllers/search/index.js';
-import { CheapSharkClient } from './marketplaces/clients/cheapshark.client.js';
 import { SteamClient } from './steam/index.js';
 
 @Module({
@@ -19,6 +22,7 @@ import { SteamClient } from './steam/index.js';
     CheapSharkClient,
     GgDealsClient,
     ItadClient,
+    NexardaClient,
     SteamClient,
     SearchService,
   ],

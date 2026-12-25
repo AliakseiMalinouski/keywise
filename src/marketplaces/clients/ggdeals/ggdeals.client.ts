@@ -1,13 +1,13 @@
 import { ConfigService } from '@nestjs/config';
 import { Injectable, Logger } from '@nestjs/common';
 
-import { DEFAULT_SEARCH_REGION } from '../regions.js';
-import { parseAmount } from '../utils/parse-price.js';
-import { CheapSharkClient } from './cheapshark.client.js';
-import type { MarketplaceClient, Offer, SearchOptions } from '../types.js';
+import { DEFAULT_SEARCH_REGION } from '../../regions.js';
+import { clientsParams } from '../../params.js';
+import { parseAmount } from '../../utils/index.js';
+import { CheapSharkClient } from '../cheapshark/index.js';
+import type { MarketplaceClient, Offer, SearchOptions } from '../../types.js';
 
-const GGDEALS_PRICES_URL = 'https://api.gg.deals/v1/prices/by-steam-app-id/';
-const USER_AGENT = 'keywise/0.0.1 (https://github.com/AliakseiMalinouski/keywise)';
+const { pricesUrl, userAgent } = clientsParams.ggdeals;
 
 type GgDealsPrices = {
   currentRetail?: string | null;
@@ -53,7 +53,7 @@ export class GgDealsClient implements MarketplaceClient {
         options.region ||
         this.config.get<string>('GGDEALS_REGION')?.trim() ||
         DEFAULT_SEARCH_REGION;
-      const url = new URL(GGDEALS_PRICES_URL);
+      const url = new URL(pricesUrl);
       url.searchParams.set('key', apiKey);
       url.searchParams.set('ids', steamAppId);
       url.searchParams.set('region', region);
@@ -103,7 +103,7 @@ export class GgDealsClient implements MarketplaceClient {
 
   private async getJson<T>(url: URL): Promise<T> {
     const response = await fetch(url, {
-      headers: { 'User-Agent': USER_AGENT },
+      headers: { 'User-Agent': userAgent },
     });
 
     if (!response.ok) {

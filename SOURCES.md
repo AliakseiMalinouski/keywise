@@ -30,6 +30,17 @@ GG.deals does not search by title. Keywise resolves the Steam App ID through Che
 
 OAuth client id is not used. Price endpoints need only the API key.
 
+## NEXARDA
+
+- Site: [nexarda.com](https://www.nexarda.com/)
+- Docs: [NEXARDA API v3 wiki](https://github.com/NEXARDA/NEXARDA/wiki)
+- Auth: none (public endpoints, no key)
+- Region: prices come in `EUR`, `USD` or `GBP`; the region currency is used when it is one of them, otherwise `EUR`
+- Used for: per-store PC prices (`/find?steam=`, `/prices`); console offers, unavailable and out-of-stock entries are dropped
+- Offer cap: up to 24 cheapest deals per source (see `OFFERS_PER_SOURCE_LIMIT`)
+
+NEXARDA does not look games up by title here. Keywise resolves the Steam App ID through CheapShark first, then maps it to a NEXARDA id. A game without a Steam App ID gets no NEXARDA block. Offer links are NEXARDA redirects.
+
 ## Steam
 
 - Site: [steampowered.com](https://store.steampowered.com/)

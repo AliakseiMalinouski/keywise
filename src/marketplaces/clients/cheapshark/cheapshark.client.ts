@@ -1,12 +1,11 @@
 import { Injectable, Logger } from '@nestjs/common';
 
-import type { MarketplaceClient, Offer, SearchOptions } from '../types.js';
-import { OFFERS_PER_SOURCE_LIMIT } from '../limits.js';
-import { normalizeTitle, titleMatchesQuery } from '../utils/match-title.js';
+import type { MarketplaceClient, Offer, SearchOptions } from '../../types.js';
+import { OFFERS_PER_SOURCE_LIMIT } from '../../limits.js';
+import { clientsParams } from '../../params.js';
+import { normalizeTitle, titleMatchesQuery } from '../../utils/index.js';
 
-const CHEAPSHARK_API = 'https://www.cheapshark.com/api/1.0';
-const USER_AGENT = 'keywise/0.0.1 (https://github.com/AliakseiMalinouski/keywise)';
-const GAME_CACHE_TTL_MS = 5 * 60 * 1000;
+const { api, userAgent, gameCacheTtlMs } = clientsParams.cheapshark;
 
 type CheapSharkGame = {
   gameID: string;
@@ -63,7 +62,7 @@ export class CheapSharkClient implements MarketplaceClient {
 
       const [details, stores] = await Promise.all([
         this.getJson<CheapSharkGameDetails>(
-          `${CHEAPSHARK_API}/games?id=${encodeURIComponent(game.gameID)}`,
+          `${api}/games?id=${encodeURIComponent(game.gameID)}`,
         ),
         this.getStores(),
       ]);
@@ -97,7 +96,7 @@ export class CheapSharkClient implements MarketplaceClient {
     const request = this.loadBestGame(query)
       .then((game) => {
         this.gameCache.set(key, {
-          expiresAt: Date.now() + GAME_CACHE_TTL_MS,
+          expiresAt: Date.now() + gameCacheTtlMs,
           game,
         });
         return game;
@@ -112,7 +111,7 @@ export class CheapSharkClient implements MarketplaceClient {
 
   private async loadBestGame(query: string): Promise<CheapSharkGame | null> {
     const games = await this.getJson<CheapSharkGame[]>(
-      `${CHEAPSHARK_API}/games?title=${encodeURIComponent(query)}`,
+      `${api}/games?title=${encodeURIComponent(query)}`,
     );
 
     return this.pickBestGame(games, query) ?? null;
@@ -159,7 +158,7 @@ export class CheapSharkClient implements MarketplaceClient {
 
   private getStores(): Promise<Map<string, string>> {
     this.storesPromise ??= this.getJson<CheapSharkStore[]>(
-      `${CHEAPSHARK_API}/stores`,
+      `${api}/stores`,
     )
       .then((stores) => {
         return new Map(
@@ -178,7 +177,7 @@ export class CheapSharkClient implements MarketplaceClient {
 
   private async getJson<T>(url: string): Promise<T> {
     const response = await fetch(url, {
-      headers: { 'User-Agent': USER_AGENT },
+      headers: { 'User-Agent': userAgent },
     });
 
     if (!response.ok) {

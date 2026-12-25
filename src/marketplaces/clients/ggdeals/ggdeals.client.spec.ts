@@ -1,7 +1,7 @@
 import { ConfigService } from '@nestjs/config';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { CheapSharkClient } from './cheapshark.client.js';
+import { CheapSharkClient } from '../cheapshark/index.js';
 import { GgDealsClient } from './ggdeals.client.js';
 
 describe('GgDealsClient', () => {

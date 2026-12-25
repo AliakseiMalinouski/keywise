@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Offer, SourceResult } from '../types.js';
+import type { Offer, SourceResult } from '../../types.js';
 import { pickBestOffer } from './pick-best-offer.js';
 
 const usd: Offer = {

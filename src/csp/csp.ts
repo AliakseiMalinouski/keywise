@@ -1,4 +1,4 @@
-import { PRODUCTION_ORIGIN } from './cors.js';
+import { PRODUCTION_ORIGIN } from '../cors/index.js';
 
 const trusted = `'self' ${PRODUCTION_ORIGIN}`;
 

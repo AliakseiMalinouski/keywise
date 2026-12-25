@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
-import { normalizeTitle, titleMatchesQuery } from '../marketplaces/utils/match-title.js';
+import { normalizeTitle, titleMatchesQuery } from '../marketplaces/utils/index.js';
 import type { SteamIdentity } from './utils/parse-steam-input.js';
 import {
   DEFAULT_REVIEW_LANGUAGES,

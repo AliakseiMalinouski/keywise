@@ -1,9 +1,12 @@
 import { Test } from '@nestjs/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { CheapSharkClient } from '../../marketplaces/clients/cheapshark.client.js';
-import { GgDealsClient } from '../../marketplaces/clients/ggdeals.client.js';
-import { ItadClient } from '../../marketplaces/clients/itad.client.js';
+import {
+  CheapSharkClient,
+  GgDealsClient,
+  ItadClient,
+  NexardaClient,
+} from '../../marketplaces/clients/index.js';
 import type {
   GameRating,
   GameRequirements,
@@ -40,6 +43,7 @@ const sourceResult = [
   { source: 'cheapshark', data: [steamOffer] },
   { source: 'gg.deals', data: [ggDealsOffer] },
   { source: 'itad', data: [itadOffer] },
+  { source: 'nexarda', data: [] },
 ];
 
 const sampleRating: GameRating = {
@@ -111,6 +115,7 @@ describe('SearchService', () => {
         { source: 'cheapshark', data: [] },
         { source: 'gg.deals', data: [ggDealsOffer] },
         { source: 'itad', data: [itadOffer] },
+        { source: 'nexarda', data: [] },
       ],
       best: {
         ...ggDealsOffer,
@@ -431,6 +436,13 @@ async function createService({
         useValue: {
           source: 'itad',
           search: itadSearch,
+        },
+      },
+      {
+        provide: NexardaClient,
+        useValue: {
+          source: 'nexarda',
+          search: async () => [],
         },
       },
       {

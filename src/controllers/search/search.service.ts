@@ -1,15 +1,18 @@
 import { Injectable, Logger } from '@nestjs/common';
 
-import { CheapSharkClient } from '../../marketplaces/clients/cheapshark.client.js';
-import { GgDealsClient } from '../../marketplaces/clients/ggdeals.client.js';
-import { ItadClient } from '../../marketplaces/clients/itad.client.js';
+import {
+  CheapSharkClient,
+  GgDealsClient,
+  ItadClient,
+  NexardaClient,
+} from '../../marketplaces/clients/index.js';
 import type {
   MarketplaceClient,
   SearchResponse,
   SourceResult,
   WishlistGame,
 } from '../../marketplaces/types.js';
-import { pickBestOffer } from '../../marketplaces/utils/pick-best-offer.js';
+import { pickBestOffer } from '../../marketplaces/utils/index.js';
 import {
   parseSteamInput,
   reviewLanguagesCacheKey,
@@ -34,9 +37,10 @@ export class SearchService {
     private readonly cheapshark: CheapSharkClient,
     ggdeals: GgDealsClient,
     itad: ItadClient,
+    nexarda: NexardaClient,
     private readonly steam: SteamClient,
   ) {
-    this.clients = [cheapshark, ggdeals, itad];
+    this.clients = [cheapshark, ggdeals, itad, nexarda];
   }
 
   async search(

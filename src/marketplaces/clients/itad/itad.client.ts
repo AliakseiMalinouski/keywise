@@ -1,13 +1,13 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
-import { DEFAULT_SEARCH_REGION, toItadCountry } from '../regions.js';
-import { OFFERS_PER_SOURCE_LIMIT } from '../limits.js';
-import type { MarketplaceClient, Offer, SearchOptions } from '../types.js';
-import { normalizeTitle, titleMatchesQuery } from '../utils/match-title.js';
+import { DEFAULT_SEARCH_REGION, toItadCountry } from '../../regions.js';
+import { OFFERS_PER_SOURCE_LIMIT } from '../../limits.js';
+import { clientsParams } from '../../params.js';
+import type { MarketplaceClient, Offer, SearchOptions } from '../../types.js';
+import { normalizeTitle, titleMatchesQuery } from '../../utils/index.js';
 
-const ITAD_API = 'https://api.isthereanydeal.com';
-const USER_AGENT = 'keywise/0.0.1 (https://github.com/AliakseiMalinouski/keywise)';
+const { api, userAgent } = clientsParams.itad;
 
 type ItadSearchGame = {
   id?: string;
@@ -53,7 +53,7 @@ export class ItadClient implements MarketplaceClient {
       }
 
       const country = toItadCountry(options.region || DEFAULT_SEARCH_REGION);
-      const pricesUrl = new URL(`${ITAD_API}/games/prices/v3`);
+      const pricesUrl = new URL(`${api}/games/prices/v3`);
       pricesUrl.searchParams.set('key', apiKey);
       pricesUrl.searchParams.set('country', country);
 
@@ -83,7 +83,7 @@ export class ItadClient implements MarketplaceClient {
     apiKey: string,
     query: string,
   ): Promise<ItadSearchGame | null> {
-    const searchUrl = new URL(`${ITAD_API}/games/search/v1`);
+    const searchUrl = new URL(`${api}/games/search/v1`);
     searchUrl.searchParams.set('key', apiKey);
     searchUrl.searchParams.set('title', query);
     searchUrl.searchParams.set('results', '10');
@@ -138,7 +138,7 @@ export class ItadClient implements MarketplaceClient {
     const response = await fetch(url, {
       ...init,
       headers: {
-        'User-Agent': USER_AGENT,
+        'User-Agent': userAgent,
         ...init?.headers,
       },
     });
