@@ -1,6 +1,6 @@
 # Keywise
 
-HTTP API that compares digital PC game key prices across CheapShark, GG.deals, IsThereAnyDeal, and NEXARDA, and attaches Steam review data for the matched title. The [frontend](https://www.keywise.online/) calls this API from the browser. CORS is enabled. Marketplace details are in [SOURCES.md](SOURCES.md).
+HTTP API that compares digital PC game key prices across CheapShark, GG.deals, IsThereAnyDeal, and NEXARDA, and attaches Steam review data for the matched title. The [frontend](https://www.keywise.online/) calls this API from the browser. Every request must carry an `Origin` from the allowlist (`PRODUCTION_ORIGIN` plus `CORS_EXTRA_ORIGINS`); anything else gets `403`. Marketplace details are in [SOURCES.md](SOURCES.md).
 
 ```
 GET /search?q=<game>&region=<code>&steam=<id-or-url>&reviewLang=<codes>
