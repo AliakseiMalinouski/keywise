@@ -1,4 +1,4 @@
-export const SEARCH_REGIONS = [
+const SEARCH_REGIONS = [
   'au',
   'be',
   'br',

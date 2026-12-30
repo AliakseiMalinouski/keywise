@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 
+/** @internal */
 export function isAllowedOrigin(
   origin: string | undefined,
   origins: readonly string[],

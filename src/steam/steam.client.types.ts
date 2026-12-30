@@ -115,7 +115,7 @@ export type AppDetailsRequirementBlock = {
   recommended?: string;
 };
 
-export type AppDetailsData = {
+type AppDetailsData = {
   pc_requirements?: AppDetailsRequirementBlock;
   mac_requirements?: AppDetailsRequirementBlock;
   linux_requirements?: AppDetailsRequirementBlock;

@@ -1,5 +1,5 @@
 /** Steam `GetAppReviews` language codes (not ISO country codes). */
-export const STEAM_REVIEW_LANGUAGES = [
+const STEAM_REVIEW_LANGUAGES = [
   'arabic',
   'brazilian',
   'bulgarian',
@@ -31,8 +31,6 @@ export const STEAM_REVIEW_LANGUAGES = [
   'ukrainian',
   'vietnamese',
 ] as const;
-
-export type SteamReviewLanguage = (typeof STEAM_REVIEW_LANGUAGES)[number];
 
 const LANGUAGE_SET = new Set<string>(STEAM_REVIEW_LANGUAGES);
 

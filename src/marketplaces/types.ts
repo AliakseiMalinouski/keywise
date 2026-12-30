@@ -1,13 +1,6 @@
 import type { GameRating, GameRequirements } from '../steam/steam.client.types.js';
 
-export type {
-  GameRating,
-  GameRequirements,
-  PlatformRequirements,
-  SteamReview,
-} from '../steam/steam.client.types.js';
-
-export type OfferPrice = {
+type OfferPrice = {
   amount: number;
   currency: string;
 };

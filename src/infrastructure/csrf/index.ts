@@ -1,1 +1,1 @@
-export { csrfGuard, isAllowedOrigin } from './csrf.js';
+export { csrfGuard } from './csrf.js';

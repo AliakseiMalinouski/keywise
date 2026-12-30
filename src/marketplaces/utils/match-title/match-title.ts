@@ -17,14 +17,3 @@ export function titleMatchesQuery(title: string, query: string): boolean {
   const normalized = normalizeTitle(title);
   return words.every((word) => normalized.includes(word));
 }
-
-export function pickCheapestMatching<T extends { title: string; price: { amount: number } }>(
-  items: T[],
-  query: string,
-  limit = 5,
-): T[] {
-  return items
-    .filter((item) => titleMatchesQuery(item.title, query))
-    .sort((left, right) => left.price.amount - right.price.amount)
-    .slice(0, limit);
-}

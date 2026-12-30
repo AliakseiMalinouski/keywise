@@ -1,1 +1,1 @@
-export { normalizeTitle, titleMatchesQuery, pickCheapestMatching } from './match-title.js';
+export { normalizeTitle, titleMatchesQuery } from './match-title.js';
