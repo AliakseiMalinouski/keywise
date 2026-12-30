@@ -6,13 +6,13 @@ import {
   GgDealsClient,
   ItadClient,
   NexardaClient,
-} from '../../marketplaces/clients/index.js';
-import type { Offer, SearchResponse } from '../../marketplaces/types.js';
-import { SteamClient } from '../../steam/index.js';
+} from '../../product/marketplaces/clients/index.js';
+import type { Offer, SearchResponse } from '../../product/marketplaces/types.js';
+import { SteamClient } from '../../product/steam/index.js';
 import type {
   GameRating,
   GameRequirements,
-} from '../../steam/steam.client.types.js';
+} from '../../product/steam/steam.client.types.js';
 import { SearchService } from './search.service.js';
 
 const steamOffer: Offer = {

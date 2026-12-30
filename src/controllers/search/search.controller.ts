@@ -7,8 +7,8 @@ import {
 } from '@nestjs/common';
 
 import { CONTENT_SECURITY_POLICY } from '../../infrastructure/csp/index.js';
-import { parseSearchRegion } from '../../marketplaces/regions.js';
-import { parseReviewLanguages } from '../../steam/index.js';
+import { parseSearchRegion } from '../../product/marketplaces/regions.js';
+import { parseReviewLanguages } from '../../product/steam/index.js';
 import { SearchService } from './search.service.js';
 
 @Controller('search')

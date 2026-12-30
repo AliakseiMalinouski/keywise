@@ -6,9 +6,9 @@ import {
   GgDealsClient,
   ItadClient,
   NexardaClient,
-} from './marketplaces/clients/index.js';
+} from './product/marketplaces/clients/index.js';
 import { SearchController, SearchService } from './controllers/search/index.js';
-import { SteamClient } from './steam/index.js';
+import { SteamClient } from './product/steam/index.js';
 
 @Module({
   imports: [

@@ -5,19 +5,19 @@ import {
   GgDealsClient,
   ItadClient,
   NexardaClient,
-} from '../../marketplaces/clients/index.js';
+} from '../../product/marketplaces/clients/index.js';
 import type {
   MarketplaceClient,
   SearchResponse,
   SourceResult,
   WishlistGame,
-} from '../../marketplaces/types.js';
-import { pickBestOffer } from '../../marketplaces/utils/index.js';
+} from '../../product/marketplaces/types.js';
+import { pickBestOffer } from '../../product/marketplaces/utils/index.js';
 import {
   parseSteamInput,
   reviewLanguagesCacheKey,
   SteamClient,
-} from '../../steam/index.js';
+} from '../../product/steam/index.js';
 
 const SEARCH_CACHE_TTL_MS = 5 * 60 * 1000;
 
