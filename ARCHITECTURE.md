@@ -85,6 +85,6 @@ A failed source does not fail the search: the service logs a warning and returns
 - No circular dependencies.
 - Clients read API keys through `ConfigService`.
 - Import a folder through its `index.ts` when it has one. `marketplaces` has none at the top level, so `types.ts` and `regions.ts` are imported directly. Steam types come from `steam/steam.client.types.ts`.
-- Unit tests live next to the code in `*.spec.ts`; e2e tests are in `test/`.
+- Unit tests live next to the code in `*.spec.ts`; e2e tests are in `src/__tests__`.
 
 `yarn lint:deps` checks the import directions, circular dependencies and unresolved imports; the other rules are conventions. `yarn lint:knip` and `yarn lint:knip:prod` find unused files, exports and dependencies.
