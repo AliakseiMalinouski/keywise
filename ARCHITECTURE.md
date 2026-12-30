@@ -1,6 +1,6 @@
 # Architecture
 
-Keywise API is a NestJS application with top-down dependencies: `main` is the top level, `app` sits under it, and `controllers`, `product` and `infrastructure` are its children. A level imports only from the levels below it, never from above.
+Keywise API is a NestJS application with top-down dependencies: `main` is the top level, `app` sits under it, and `controllers`, `product` and `infrastructure` are its children. A level imports only from the levels below it, never from above. The rules are enforced by `yarn lint:deps` (dependency-cruiser, `.dependency-cruiser.cjs`).
 
 ## Levels
 
@@ -80,8 +80,9 @@ A failed source does not fail the search: the service logs a warning and returns
 
 - Imports go only downward: `main` → `app` → children. A child never imports `app` or `main`.
 - `product` and `infrastructure` do not import each other or `controllers`.
+- No circular dependencies.
 - Clients read API keys through `ConfigService`.
 - Import a folder through its `index.ts` when it has one. `marketplaces` has none at the top level, so `types.ts` and `regions.ts` are imported directly. Steam types come from `steam/steam.client.types.ts`.
 - Unit tests live next to the code in `*.spec.ts`; e2e tests are in `test/`.
 
-These rules are conventions; no tool checks import direction. `yarn lint:knip` and `yarn lint:knip:prod` find unused files, exports and dependencies.
+`yarn lint:deps` checks the import directions, circular dependencies and unresolved imports; the other rules are conventions. `yarn lint:knip` and `yarn lint:knip:prod` find unused files, exports and dependencies.
