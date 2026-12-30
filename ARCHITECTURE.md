@@ -43,10 +43,11 @@ Among the children, only `controllers` uses its siblings; `product` and `infrast
 ### product
 
 - `marketplaces/clients` has one client per marketplace: CheapShark, GG.deals, IsThereAnyDeal, NEXARDA. Each implements `MarketplaceClient` from `marketplaces/types.ts`. The GG.deals and NEXARDA clients also depend on `CheapSharkClient`.
-- `marketplaces/utils` has title matching, price parsing and best offer selection.
+- `marketplaces/utils` has price parsing and best offer selection.
 - `steam` has `SteamClient` (rating, reviews, requirements, images, wishlist) and the parsers for Steam-related query parameters.
+- `shared` has the title matching that both `marketplaces` and `steam` use.
 
-`marketplaces` and `steam` are linked both ways: `SteamClient` uses the title matching from `marketplaces/utils`, and `marketplaces/types.ts` uses types from `steam`.
+`marketplaces` and `steam` do not depend on each other. `SearchService` combines their data, and the response type is in `controllers/search/search.types.ts`.
 
 The external APIs are described in [SOURCES.md](SOURCES.md).
 
@@ -80,6 +81,7 @@ A failed source does not fail the search: the service logs a warning and returns
 
 - Imports go only downward: `main` → `app` → children. A child never imports `app` or `main`.
 - `product` and `infrastructure` do not import each other or `controllers`.
+- `marketplaces` and `steam` do not import each other; common code goes to `shared`, which imports neither.
 - No circular dependencies.
 - Clients read API keys through `ConfigService`.
 - Import a folder through its `index.ts` when it has one. `marketplaces` has none at the top level, so `types.ts` and `regions.ts` are imported directly. Steam types come from `steam/steam.client.types.ts`.

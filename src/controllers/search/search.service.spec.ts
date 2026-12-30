@@ -7,13 +7,14 @@ import {
   ItadClient,
   NexardaClient,
 } from '../../product/marketplaces/clients/index.js';
-import type { Offer, SearchResponse } from '../../product/marketplaces/types.js';
+import type { Offer } from '../../product/marketplaces/types.js';
 import { SteamClient } from '../../product/steam/index.js';
 import type {
   GameRating,
   GameRequirements,
 } from '../../product/steam/steam.client.types.js';
 import { SearchService } from './search.service.js';
+import type { SearchResponse } from './search.types.js';
 
 const steamOffer: Offer = {
   source: 'Steam',

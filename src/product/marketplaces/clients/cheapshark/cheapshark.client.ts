@@ -3,7 +3,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import type { MarketplaceClient, Offer, SearchOptions } from '../../types.js';
 import { OFFERS_PER_SOURCE_LIMIT } from '../../limits.js';
 import { clientsParams } from '../../params.js';
-import { normalizeTitle, titleMatchesQuery } from '../../utils/index.js';
+import { normalizeTitle, titleMatchesQuery } from '../../../shared/match-title/index.js';
 
 const { api, userAgent, gameCacheTtlMs } = clientsParams.cheapshark;
 

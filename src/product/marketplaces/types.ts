@@ -1,5 +1,3 @@
-import type { GameRating, GameRequirements } from '../steam/steam.client.types.js';
-
 type OfferPrice = {
   amount: number;
   currency: string;
@@ -21,21 +19,6 @@ export type SourceResult<T = Offer[]> = {
 export type BestOffer = Offer & {
   marketplace: string;
   image?: string;
-};
-
-export type WishlistGame = {
-  appid: number;
-  title: string | null;
-  selected: boolean;
-};
-
-export type SearchResponse = {
-  result: SourceResult[];
-  best: BestOffer | null;
-  rating: GameRating | null;
-  requirements: GameRequirements | null;
-  image?: string;
-  wishlist?: WishlistGame[];
 };
 
 export type SearchOptions = {

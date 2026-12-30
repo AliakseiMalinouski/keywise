@@ -5,7 +5,7 @@ import { DEFAULT_SEARCH_REGION, toItadCountry } from '../../regions.js';
 import { OFFERS_PER_SOURCE_LIMIT } from '../../limits.js';
 import { clientsParams } from '../../params.js';
 import type { MarketplaceClient, Offer, SearchOptions } from '../../types.js';
-import { normalizeTitle, titleMatchesQuery } from '../../utils/index.js';
+import { normalizeTitle, titleMatchesQuery } from '../../../shared/match-title/index.js';
 
 const { api, userAgent } = clientsParams.itad;
 

@@ -8,9 +8,7 @@ import {
 } from '../../product/marketplaces/clients/index.js';
 import type {
   MarketplaceClient,
-  SearchResponse,
   SourceResult,
-  WishlistGame,
 } from '../../product/marketplaces/types.js';
 import { pickBestOffer } from '../../product/marketplaces/utils/index.js';
 import {
@@ -18,6 +16,7 @@ import {
   reviewLanguagesCacheKey,
   SteamClient,
 } from '../../product/steam/index.js';
+import type { SearchResponse, WishlistGame } from './search.types.js';
 
 const SEARCH_CACHE_TTL_MS = 5 * 60 * 1000;
 

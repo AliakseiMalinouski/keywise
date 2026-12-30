@@ -42,6 +42,7 @@ module.exports = {
       },
       to: {
         path: '^src/main\\.ts$',
+        reachable: true,
       },
     },
     {
@@ -54,6 +55,7 @@ module.exports = {
       },
       to: {
         path: '^src/(main|app\\.module|setup-app)\\.ts$',
+        reachable: true,
       },
     },
     {
@@ -65,6 +67,7 @@ module.exports = {
       },
       to: {
         path: '^src/(controllers|infrastructure)/',
+        reachable: true,
       },
     },
     {
@@ -76,6 +79,43 @@ module.exports = {
       },
       to: {
         path: '^src/(controllers|product)/',
+        reachable: true,
+      },
+    },
+    {
+      name: 'marketplaces-no-steam',
+      severity: 'error',
+      comment: 'marketplaces must not depend on steam.',
+      from: {
+        path: '^src/product/marketplaces/',
+      },
+      to: {
+        path: '^src/product/steam/',
+        reachable: true,
+      },
+    },
+    {
+      name: 'steam-no-marketplaces',
+      severity: 'error',
+      comment: 'steam must not depend on marketplaces.',
+      from: {
+        path: '^src/product/steam/',
+      },
+      to: {
+        path: '^src/product/marketplaces/',
+        reachable: true,
+      },
+    },
+    {
+      name: 'shared-no-upward',
+      severity: 'error',
+      comment: 'shared must not depend on marketplaces or steam.',
+      from: {
+        path: '^src/product/shared/',
+      },
+      to: {
+        path: '^src/product/(marketplaces|steam)/',
+        reachable: true,
       },
     },
   ],
