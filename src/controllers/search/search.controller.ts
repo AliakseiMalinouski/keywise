@@ -6,7 +6,7 @@ import {
   Query,
 } from '@nestjs/common';
 
-import { CONTENT_SECURITY_POLICY } from '../../csp/index.js';
+import { CONTENT_SECURITY_POLICY } from '../../infrastructure/csp/index.js';
 import { parseSearchRegion } from '../../marketplaces/regions.js';
 import { parseReviewLanguages } from '../../steam/index.js';
 import { SearchService } from './search.service.js';

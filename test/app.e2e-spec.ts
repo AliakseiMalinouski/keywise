@@ -4,7 +4,7 @@ import request from 'supertest';
 
 import { AppModule } from '../src/app.module.js';
 import { SearchService } from '../src/controllers/search/index.js';
-import { PRODUCTION_ORIGIN } from '../src/cors/index.js';
+import { PRODUCTION_ORIGIN } from '../src/infrastructure/cors/index.js';
 import { setupApp } from '../src/setup-app.js';
 
 const EVIL = 'https://evil.example';
