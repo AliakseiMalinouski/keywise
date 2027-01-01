@@ -79,6 +79,7 @@ describe('ItadClient', () => {
         url: 'https://isthereanydeal.com/link/gog',
         region: 'pl',
         price: { amount: 199.99, currency: 'PLN' },
+        isKeyshop: false,
       },
       {
         source: 'Steam',
@@ -86,6 +87,7 @@ describe('ItadClient', () => {
         url: 'https://isthereanydeal.com/link/steam',
         region: 'pl',
         price: { amount: 249, currency: 'PLN' },
+        isKeyshop: false,
       },
     ]);
   });

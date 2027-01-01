@@ -153,6 +153,7 @@ export class CheapSharkClient implements MarketplaceClient {
       title,
       url: `https://www.cheapshark.com/redirect?dealID=${deal.dealID}`,
       price: { amount, currency: 'USD' },
+      isKeyshop: false,
     };
   }
 

@@ -71,7 +71,8 @@ describe('NexardaClient', () => {
               url: 'https://nexarda.co/plg/5',
             }),
             item({
-              store: 'Gamivo',
+              store: 'Fanatical',
+              official: true,
               price: 20,
               edition: '2-Year Anniversary Edition',
               url: 'https://nexarda.co/plg/6',
@@ -91,6 +92,7 @@ describe('NexardaClient', () => {
         url: 'https://nexarda.co/plg/2',
         region: 'us',
         price: { amount: 9.18, currency: 'USD' },
+        isKeyshop: true,
       },
       {
         source: 'Eneba',
@@ -98,13 +100,15 @@ describe('NexardaClient', () => {
         url: 'https://nexarda.co/plg/1',
         region: 'us',
         price: { amount: 12.81, currency: 'USD' },
+        isKeyshop: true,
       },
       {
-        source: 'Gamivo',
+        source: 'Fanatical',
         title: 'Space Marine 2 — 2-Year Anniversary Edition',
         url: 'https://nexarda.co/plg/6',
         region: 'us',
         price: { amount: 20, currency: 'USD' },
+        isKeyshop: false,
       },
     ]);
   });
@@ -162,6 +166,7 @@ function item({
   available = true,
   platform = 'Steam',
   edition = 'Standard Edition',
+  official,
 }: {
   store: string;
   price: number;
@@ -169,8 +174,16 @@ function item({
   available?: boolean;
   platform?: string;
   edition?: string;
+  official?: boolean;
 }) {
-  return { store: { name: store }, price, url, available, platform, edition };
+  return {
+    store: { name: store, official },
+    price,
+    url,
+    available,
+    platform,
+    edition,
+  };
 }
 
 function jsonResponse(body: unknown): Response {

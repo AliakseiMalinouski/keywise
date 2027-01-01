@@ -21,7 +21,7 @@ type NexardaFindResponse = {
 
 type NexardaPriceItem = {
   url?: string;
-  store?: { name?: string };
+  store?: { name?: string; official?: boolean };
   edition?: string;
   platform?: string;
   available?: boolean;
@@ -122,6 +122,7 @@ export class NexardaClient implements MarketplaceClient {
       url: item.url,
       region,
       price: { amount, currency },
+      isKeyshop: item.store?.official !== true,
     };
   }
 

@@ -15,6 +15,8 @@ type GgDealsPrices = {
   currency?: string;
 };
 
+type GgDealsPriceKind = 'retail' | 'keyshops';
+
 type GgDealsGame = {
   title?: string;
   url?: string;
@@ -65,8 +67,8 @@ export class GgDealsClient implements MarketplaceClient {
       }
 
       return [
-        this.toOffer(game, 'GG.deals retail', game.prices?.currentRetail, region),
-        this.toOffer(game, 'GG.deals keyshops', game.prices?.currentKeyshops, region),
+        this.toOffer(game, 'retail', region),
+        this.toOffer(game, 'keyshops', region),
       ].filter((offer): offer is Offer => offer !== null);
     } catch (error) {
       this.logger.warn(`GG.deals search failed: ${String(error)}`);
@@ -76,10 +78,13 @@ export class GgDealsClient implements MarketplaceClient {
 
   private toOffer(
     game: GgDealsGame,
-    source: string,
-    rawPrice: string | null | undefined,
+    kind: GgDealsPriceKind,
     region: string,
   ): Offer | null {
+    const rawPrice =
+      kind === 'keyshops'
+        ? game.prices?.currentKeyshops
+        : game.prices?.currentRetail;
     if (!rawPrice || !game.title || !game.url) {
       return null;
     }
@@ -90,7 +95,7 @@ export class GgDealsClient implements MarketplaceClient {
     }
 
     return {
-      source,
+      source: `GG.deals ${kind}`,
       title: game.title,
       url: game.url,
       region,
@@ -98,6 +103,7 @@ export class GgDealsClient implements MarketplaceClient {
         amount,
         currency: game.prices?.currency ?? 'EUR',
       },
+      isKeyshop: kind === 'keyshops',
     };
   }
 

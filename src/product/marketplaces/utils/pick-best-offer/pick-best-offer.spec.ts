@@ -8,6 +8,7 @@ const usd: Offer = {
   title: 'ELDEN RING',
   url: 'https://cheapshark.example/steam',
   price: { amount: 19.99, currency: 'USD' },
+  isKeyshop: false,
 };
 
 const plnCheap: Offer = {
@@ -16,6 +17,7 @@ const plnCheap: Offer = {
   url: 'https://gg.deals/elden-ring',
   region: 'pl',
   price: { amount: 129.99, currency: 'PLN' },
+  isKeyshop: true,
 };
 
 const plnExpensive: Offer = {
@@ -24,6 +26,7 @@ const plnExpensive: Offer = {
   url: 'https://itad.example/gog',
   region: 'pl',
   price: { amount: 199.99, currency: 'PLN' },
+  isKeyshop: false,
 };
 
 describe('pickBestOffer', () => {

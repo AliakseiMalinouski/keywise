@@ -68,6 +68,7 @@ describe('CheapSharkClient', () => {
       title: 'ELDEN RING',
       url: 'https://www.cheapshark.com/redirect?dealID=fanatical-deal',
       price: { amount: 44.99, currency: 'USD' },
+      isKeyshop: false,
     });
     await expect(client.findSteamAppId('elden ring')).resolves.toBe('1245620');
     expect(

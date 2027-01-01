@@ -37,6 +37,7 @@ OAuth client id is not used. Price endpoints need only the API key.
 - Auth: none (public endpoints, no key)
 - Region: prices come in `EUR`, `USD` or `GBP`; the region currency is used when it is one of them, otherwise `EUR`
 - Used for: per-store PC prices (`/find?steam=`, `/prices`); console offers, unavailable and out-of-stock entries are dropped
+- Keyshop: every store without `store.official: true` is `isKeyshop: true`
 - Offer cap: up to 24 cheapest deals per source (see `OFFERS_PER_SOURCE_LIMIT`)
 
 NEXARDA does not look games up by title here. Keywise resolves the Steam App ID through CheapShark first, then maps it to a NEXARDA id. A game without a Steam App ID gets no NEXARDA block. Offer links are NEXARDA redirects.

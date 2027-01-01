@@ -21,6 +21,7 @@ const steamOffer: Offer = {
   title: 'ELDEN RING',
   url: 'https://www.cheapshark.com/redirect?dealID=abc',
   price: { amount: 59.99, currency: 'USD' },
+  isKeyshop: false,
 };
 
 const ggDealsOffer: Offer = {
@@ -29,6 +30,7 @@ const ggDealsOffer: Offer = {
   url: 'https://gg.deals/game/elden-ring/',
   region: 'pl',
   price: { amount: 129.99, currency: 'PLN' },
+  isKeyshop: true,
 };
 
 const itadOffer: Offer = {
@@ -37,6 +39,7 @@ const itadOffer: Offer = {
   url: 'https://isthereanydeal.com/link/gog',
   region: 'pl',
   price: { amount: 199.99, currency: 'PLN' },
+  isKeyshop: false,
 };
 
 const sourceResult = [

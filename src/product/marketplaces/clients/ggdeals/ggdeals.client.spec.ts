@@ -64,6 +64,7 @@ describe('GgDealsClient', () => {
         url: 'https://gg.deals/game/elden-ring/',
         region: 'pl',
         price: { amount: 249, currency: 'PLN' },
+        isKeyshop: false,
       },
       {
         source: 'GG.deals keyshops',
@@ -71,6 +72,7 @@ describe('GgDealsClient', () => {
         url: 'https://gg.deals/game/elden-ring/',
         region: 'pl',
         price: { amount: 129.99, currency: 'PLN' },
+        isKeyshop: true,
       },
     ]);
   });
@@ -109,6 +111,7 @@ describe('GgDealsClient', () => {
         url: 'https://gg.deals/game/elden-ring/',
         region: 'us',
         price: { amount: 249, currency: 'PLN' },
+        isKeyshop: false,
       },
     ]);
   });

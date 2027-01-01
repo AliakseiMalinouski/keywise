@@ -131,6 +131,7 @@ export class ItadClient implements MarketplaceClient {
         amount,
         currency: deal.price?.currency ?? 'EUR',
       },
+      isKeyshop: false,
     };
   }
 
