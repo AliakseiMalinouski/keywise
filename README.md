@@ -77,7 +77,7 @@ Keywise returns offers from two kinds of sellers:
 - **Official stores** sell keys supplied by publishers: Steam, GOG, Humble, Fanatical, Green Man Gaming and other authorized retailers.
 - **Keyshops** are marketplaces where third-party sellers resell keys, such as Eneba, Kinguin or Gamivo. They are often cheaper, but the key comes from an individual seller, so the risk of a revoked key, a wrong region or a poor refund policy is higher.
 
-Keyshop offers stay in the results, because for many players they are part of the real market price. Each offer is marked with `isKeyshop` so clients can tell the difference; the Keywise frontend shows a **Keyshop** badge when the best offer comes from one.
+Keyshop offers stay in the results, because for many players they are part of the real market price. Each offer is marked with `isKeyshop` so clients can tell the difference; the Keywise frontend marks every offer with an **Official** or **Keyshop** badge.
 
 | Source | `isKeyshop` |
 | --- | --- |
