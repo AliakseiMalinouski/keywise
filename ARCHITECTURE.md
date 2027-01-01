@@ -18,7 +18,7 @@ flowchart TD
 
 | Level | Part | Role | May import |
 | --- | --- | --- | --- |
-| 1 | main: `src/main.ts` | Creates the app, calls `setupApp`, listens on `PORT` (default 3000) | app |
+| 1 | main: `src/main.ts` | Creates the app, calls `setupApp`, starts the HTTP server | app |
 | 2 | app: `src/app.module.ts`, `src/setup-app.ts` | Puts the children together | controllers, product, infrastructure |
 | 3 | `src/controllers` | HTTP layer: parses the request, runs the search, builds the response | product, infrastructure |
 | 3 | `src/product` | Game data: marketplace and Steam clients, offer types, regions, price logic | — |
@@ -26,7 +26,7 @@ flowchart TD
 
 The app level has two files:
 
-- `app.module.ts` loads the environment through a global `ConfigModule` and registers the controller, `SearchService` and the API clients from `controllers` and `product`.
+- `app.module.ts` sets up a global `ConfigModule` and registers the controller, `SearchService` and the API clients from `controllers` and `product`.
 - `setup-app.ts` applies CORS and the CSRF guard from `infrastructure`. The e2e tests call it too.
 
 Among the children, only `controllers` uses its siblings; `product` and `infrastructure` know nothing about each other or about `controllers`.
@@ -53,7 +53,7 @@ The external APIs are described in [SOURCES.md](SOURCES.md).
 
 ### infrastructure
 
-- `cors` holds the origin allowlist (`PRODUCTION_ORIGIN` plus `CORS_EXTRA_ORIGINS`) and the CORS options.
+- `cors` holds the origin allowlist and the CORS options.
 - `csrf` rejects requests whose `Origin` is not on the allowlist with `403`.
 - `csp` holds the `Content-Security-Policy` value and takes the production origin from `cors`.
 
